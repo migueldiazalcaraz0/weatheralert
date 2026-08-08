@@ -1,38 +1,43 @@
 import requests
 import os 
 from dotenv import load_dotenv
-
+import json
 load_dotenv()
 api_key = os.getenv("API_KEY")
 CITY = "New York"
 params = {
-    "q": CITY,
+    "lat": "38.552",
+    "lon": "-122.826",
     "appid": api_key,
-    "units": "metric",
+    "units": "imperial",
+    "cnt": 4,
 }
 
-response = requests.get("https://api.openweathermap.org/data/2.5/weather",params=params)
+response = requests.get("https://api.openweathermap.org/data/2.5/forecast",params=params)
 
 
 
 data = response.json()
 
 # print(response.status_code)
-# print(response.json())
+# print(data)
+# print(json.dumps(data, indent=2))
 
 
-weather = data["weather"][0]["main"]
+# weather = data["weather"][0]["main"]
 
-print(weather)
-
-
+# print(weather)
 
 def check_rain():
-    if weather == "Clouds":
-        print("text")
-    else:
-        print("Nope")
-
-
-
+    for entry in data["list"]:
+        time = entry["dt_txt"]
+        condition = entry["weather"][0]["main"]
+        if condition != "Rain":
+            pass
+        elif condition == "Rain":
+            print("bring umbrella")
+            
+            
+            
+            
 check_rain()
