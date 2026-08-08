@@ -15,9 +15,24 @@ response = requests.get("https://api.openweathermap.org/data/2.5/weather",params
 
 
 
+data = response.json()
+
+# print(response.status_code)
+# print(response.json())
 
 
-print(response.status_code)
-print(response.json())
+weather = data["weather"][0]["main"]
+
+print(weather)
 
 
+
+def check_rain():
+    if weather == "Clouds":
+        print("text")
+    else:
+        print("Nope")
+
+
+
+check_rain()
