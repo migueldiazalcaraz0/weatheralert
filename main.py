@@ -1,17 +1,23 @@
-import os
 import requests
+import os 
+from dotenv import load_dotenv
 
-API_KEY = os.environ.get("OPENWEATHER_API_KEY", "PASTE_YOUR_KEY_HERE")
-CITY = "London"
-
-url = "https://api.openweathermap.org/data/2.5/weather"
+load_dotenv()
+api_key = os.getenv("API_KEY")
+CITY = "New York"
 params = {
     "q": CITY,
-    "appid": API_KEY,
+    "appid": api_key,
     "units": "metric",
 }
 
-response = requests.get(url, params=params)
+response = requests.get("https://api.openweathermap.org/data/2.5/weather",params=params)
+
+
+
+
 
 print(response.status_code)
 print(response.json())
+
+
