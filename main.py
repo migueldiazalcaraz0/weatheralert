@@ -19,9 +19,8 @@ response = requests.get("https://api.openweathermap.org/data/2.5/forecast",param
 
 data = response.json()
 
-# print(response.status_code)
-# print(data)
-# print(json.dumps(data, indent=2))
+print(response.status_code)
+print(data)
 
 
 # weather = data["weather"][0]["main"]
