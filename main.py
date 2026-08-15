@@ -33,15 +33,7 @@ data = response.json()
 print(response.status_code)
 
 
-def check_rain():
-    for entry in data["list"]:
-        time = entry["dt_txt"]
-        condition = entry["weather"][0]["main"]
-        if condition != "Rain":
-            print("It will not Rain today!")
-        elif condition == "Rain":
-            print("bring umbrella")
-            sendmessage()
+
             
     
 def sendmessage():
@@ -52,6 +44,16 @@ def sendmessage():
 )
 
     print(message.sid)
+
+def check_rain():
+    for entry in data["list"]:
+        time = entry["dt_txt"]
+        condition = entry["weather"][0]["main"]
+        if condition != "Rain":
+            print("It will not Rain today!")
+        elif condition == "Rain":
+            print("bring umbrella")
+            sendmessage()
 
 
 check_rain()
